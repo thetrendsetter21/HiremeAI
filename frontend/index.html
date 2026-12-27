@@ -743,6 +743,7 @@
     animate();
 
     // ---------- Chat Logic ----------
+    const API_BASE = "https://YOUR-BACKEND-URL.onrender.com";
     const chatEl = document.getElementById("chat");
     const welcomeEl = document.getElementById("welcome");
     const qEl = document.getElementById("question");
@@ -843,7 +844,7 @@
       let started = false;
 
       try {
-        const res = await fetch("/chat", {
+        const res = await fetch(`${API_BASE}/chat`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -917,7 +918,7 @@
       formData.append("file", file);
 
       try {
-        const res = await fetch("/parse-jd", { method: "POST", body: formData });
+        const res = await fetch(`${API_BASE}/parse-jd`, { method: "POST", body: formData });
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || "Failed to parse JD");
 
