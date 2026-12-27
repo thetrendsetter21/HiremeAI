@@ -3,10 +3,9 @@ from pathlib import Path
 from typing import Literal
 from io import BytesIO
 from docx import Document
-from fastapi import File, UploadFile
+from fastapi import File, UploadFile, FastAPI, HTTPException
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from groq import Groq
